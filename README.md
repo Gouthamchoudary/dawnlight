@@ -78,10 +78,18 @@ On first launch, grant **Notifications**, **Heart rate**, **Background heart rat
 Tested on a OnePlus Watch 2R (Wear OS 5 / Android 14). Works on any Wear OS 3+ watch with an
 accelerometer; heart rate is optional but strongly improves accuracy.
 
-## Train the model
+## The model
 
-The repository ships a physiology-informed prior. To train on real polysomnography data
-(Walch et al. 2019, PhysioNet) and install it into the app:
+The shipped model is trained on real polysomnography (Walch et al. 2019, 31 lab nights) and
+evaluated on nights it never saw:
+
+| Stage you are woken in | Awake | Light | Deep | REM |
+|---|---|---|---|---|
+| Plain alarm | 29 % | 39 % | 3 % | 29 % |
+| **Dawnlight** | 16 % | **55 %** | **0 %** | 29 % |
+
+Details, staging accuracy and caveats in [docs/SCIENCE.md](docs/SCIENCE.md#results-subject-wise-5-fold-cross-validation-31-nights-25-538-epochs).
+To retrain (downloads ~2.2 GB from PhysioNet's AWS mirror):
 
 ```powershell
 cd ml

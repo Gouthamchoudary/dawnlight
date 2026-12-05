@@ -27,15 +27,25 @@ class SmartWakeEngine(private val sensitivity: Sensitivity = Sensitivity.BALANCE
     private var qualifying = 0
     private var awakeRun = 0
     private var observed = 0
+    private var sinceDeepSignature = Int.MAX_VALUE
     private val recentActivity = ArrayDeque<Float>()
 
     /**
      * @param posterior HMM-filtered stage probabilities (WAKE, LIGHT, DEEP, REM), or null if no data this epoch.
      * @param activityMg current epoch activity, or null.
-     * @param hrTrend   current hr_trend feature (robust-z units), or null if no HR.
+     * @param features  this epoch's [FeatureExtractor] vector, or null.
      * @param progress  0 at window start … 1 at deadline; < 0 before the window.
      */
-    fun onEpoch(posterior: FloatArray?, activityMg: Float?, hrTrend: Float?, progress: Float): WakeDecision? {
+    fun onEpoch(posterior: FloatArray?, activityMg: Float?, features: FloatArray?, progress: Float): WakeDecision? {
+        val hasHr = features != null && features[6] > 0.5f
+        val hrTrend = if (hasHr) features!![5] else null
+        // Physiological guard: a very steady heart rate while lying still is the signature of deep
+        // (slow-wave) sleep. In the PSG data this blocks 60% of deep epochs but only 23% of light and
+        // 5% of REM epochs, so it costs little and protects against classifier mistakes.
+        val steadyNow = hasHr && features!![4] < STEADY_HR_VAR && features[2] >= 0.5f
+        if (posterior != null) sinceDeepSignature = if (steadyNow) 0 else (sinceDeepSignature + 1).coerceAtMost(1000)
+        // Look back: a deep-sleep signature anywhere in the last 2 minutes blocks a wake.
+        val deepSignature = sinceDeepSignature < DEEP_LOOKBACK
         val wasStill = recentActivity.size >= 4 && recentActivity.takeLast(4).all { it < FeatureExtractor.ACTIVE_MG }
         if (activityMg != null) {
             recentActivity.addLast(activityMg)
@@ -54,7 +64,7 @@ class SmartWakeEngine(private val sensitivity: Sensitivity = Sensitivity.BALANCE
         awakeRun = if (pWake >= 0.7f) awakeRun + 1 else 0
         val score = pWake + pLight + REM_WEIGHT * pRem
         val threshold = threshold(progress)
-        qualifying = if (score >= threshold && pDeep < MAX_DEEP) qualifying + 1 else 0
+        qualifying = if (score >= threshold && pDeep < MAX_DEEP && !deepSignature) qualifying + 1 else 0
 
         if (progress < 0f || progress > 1f) return null
         // Warm-up: never decide on the first few minutes of data (the HMM has not settled yet).
@@ -65,7 +75,7 @@ class SmartWakeEngine(private val sensitivity: Sensitivity = Sensitivity.BALANCE
 
         // 2. Natural arousal: a clear movement burst after stillness, heart rate rising (or unknown).
         val burst = activityMg != null && activityMg >= AROUSAL_MG && wasStill
-        if (burst && pDeep < MAX_DEEP && (hrTrend == null || hrTrend > 0.5f)) {
+        if (burst && pDeep < MAX_DEEP && !deepSignature && (hrTrend == null || hrTrend > 0.5f)) {
             return WakeDecision(WakeReason.AROUSAL, if (pRem > pLight) SleepStage.REM else SleepStage.LIGHT)
         }
 
@@ -93,6 +103,9 @@ class SmartWakeEngine(private val sensitivity: Sensitivity = Sensitivity.BALANCE
         const val MAX_DEEP = 0.2f
         const val AROUSAL_MG = 40f
         const val CONSECUTIVE = 2
+        /** hr_var below this (robust units) with stillness ≥ 0.5 = deep-sleep signature. */
+        const val STEADY_HR_VAR = 0.3f
+        const val DEEP_LOOKBACK = 4
         /** 3 minutes of valid epochs before any smart decision. */
         const val WARMUP_EPOCHS = 6
     }

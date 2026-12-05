@@ -22,7 +22,7 @@ class SleepAnalyzer(
     private val hmm = HmmFilter(model.transitions, model.priors)
     val records = ArrayList<EpochRecord>()
 
-    data class Step(val record: EpochRecord, val posterior: FloatArray?, val hrTrend: Float?)
+    data class Step(val record: EpochRecord, val posterior: FloatArray?, val features: FloatArray?)
 
     fun process(epoch: EpochSummary, hoursUntilTarget: Float): Step {
         val x = features.next(epoch, hoursUntilTarget)
@@ -31,8 +31,7 @@ class SleepAnalyzer(
         val stage = SleepStage.entries[posterior.indices.maxBy { posterior[it] }]
         val rec = EpochRecord(epoch.startMillis, stage, posterior.toList(), epoch.activityMg, epoch.heartRate)
         records.add(rec)
-        val hrTrend = if (x != null && x[6] > 0.5f) x[5] else null
-        return Step(rec, if (x != null) posterior else null, hrTrend)
+        return Step(rec, if (x != null) posterior else null, x)
     }
 
     fun hrStats(): Pair<Float, Float>? = features.hrStats()

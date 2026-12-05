@@ -240,7 +240,7 @@ class SleepTrackingService : Service(), SensorEventListener {
             val hoursLeft = occ?.let { (it.target - epochEnd) / 3_600_000f } ?: 4f
             val step = analyzer.process(summary, hoursLeft)
             val progress = occ?.let { if (it.windowStart <= now) it.progress(now) else -1f } ?: -1f
-            val decision = engine.onEpoch(step.posterior, summary.activityMg, step.hrTrend, progress)
+            val decision = engine.onEpoch(step.posterior, summary.activityMg, step.features, progress)
             publish(step.record.stage)
             if (decision != null && occ != null) {
                 trigger(occ, decision)
