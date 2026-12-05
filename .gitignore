@@ -1,0 +1,21 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/app/release/
+/captures/
+.externalNativeBuild/
+.cxx/
+# Signing — never commit
+*.jks
+*.keystore
+keystore.properties
+# ML
+/ml/data/
+/ml/.venv/
+/ml/out/
+__pycache__/

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dawnlight</string>
+    <string name="tile_label">Next smart alarm</string>
+
+    <!-- Home -->
+    <string name="home_empty">No alarms yet.\nTap + to add your first smart wake-up.</string>
+    <string name="in_duration">in %1$s</string>
+    <string name="window_open">window open</string>
+    <string name="home_none_scheduled">No alarm scheduled</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="sleep_now">Going to sleep</string>
+    <string name="sleep_now_sub">Track the whole night</string>
+    <string name="tracking_active">Tracking sleep</string>
+    <string name="tracking_since">Since %1$s · tap to stop</string>
+    <string name="last_night">Last night</string>
+    <string name="settings">Settings</string>
+    <string name="exact">Exact</string>
+    <string name="smart_window">Smart %1$s – %2$s</string>
+    <string name="once">Once</string>
+    <string name="every_day">Every day</string>
+    <string name="weekdays">Weekdays</string>
+    <string name="weekends">Weekends</string>
+
+    <!-- Editor -->
+    <string name="new_alarm">New alarm</string>
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="time">Time</string>
+    <string name="wake_window">Wake window</string>
+    <string name="repeat">Repeat</string>
+    <string name="vibration">Vibration</string>
+    <string name="sound">Sound</string>
+    <string name="snooze_label">Snooze</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="window_exact">Exact time</string>
+    <string name="window_exact_sub">Rings exactly at the set time</string>
+    <string name="window_minutes">%1$d minutes</string>
+    <string name="window_mode_before">Only earlier</string>
+    <string name="window_mode_before_sub">Never later than the set time</string>
+    <string name="window_mode_around">Either side (±)</string>
+    <string name="window_mode_around_sub">Can also let you sleep a bit longer</string>
+    <string name="window_explain">Wakes you between %1$s and %2$s, at the lightest moment.</string>
+    <string name="window_explain_exact">Rings at exactly %1$s.</string>
+    <string name="window_mode_header">Window direction</string>
+    <string name="days_header">Repeat on</string>
+    <string name="done">Done</string>
+
+    <!-- Report -->
+    <string name="report_title">Last night</string>
+    <string name="report_empty">No sleep data yet. Your hypnogram appears here after the first smart alarm or a night of tracking.</string>
+    <string name="report_woke_at">Woke at %1$s</string>
+    <string name="report_wake_stage">in %1$s</string>
+    <string name="report_early">%1$d min before the target</string>
+    <string name="report_late">%1$d min after the target</string>
+    <string name="report_on_time">right at the target</string>
+    <string name="report_tracked">Tracked %1$s</string>
+    <string name="report_avg_hr">Resting HR %1$d bpm</string>
+    <string name="report_no_hr">Motion-only (no heart rate)</string>
+
+    <!-- Stages -->
+    <string name="stage_wake">Awake</string>
+    <string name="stage_light">Light sleep</string>
+    <string name="stage_deep">Deep sleep</string>
+    <string name="stage_rem">REM sleep</string>
+
+    <!-- Ring -->
+    <string name="good_morning">Good morning</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="reason_light">Woken during light sleep</string>
+    <string name="reason_rem">Woken as REM was easing</string>
+    <string name="reason_arousal">Woken at a natural stir</string>
+    <string name="reason_awake">You were already stirring</string>
+    <string name="reason_deadline">End of your wake window</string>
+    <string name="reason_exact">Right on time</string>
+    <string name="reason_snooze">Snooze over</string>
+    <string name="reason_test">Test alarm</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="pre_roll">Start monitoring</string>
+    <string name="pre_roll_value">%1$d min before window</string>
+    <string name="sensitivity">Wake sensitivity</string>
+    <string name="sensitivity_gentle">Patient – waits for clear light sleep</string>
+    <string name="sensitivity_balanced">Balanced</string>
+    <string name="sensitivity_eager">Eager – first good moment</string>
+    <string name="permissions">Permissions</string>
+    <string name="test_alarm">Test alarm now</string>
+    <string name="about_science">How it works</string>
+    <string name="version">Version %1$s</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Set up Dawnlight</string>
+    <string name="perm_body">Dawnlight reads heart rate and motion on your watch to find the lightest moment to wake you. Data never leaves your watch.</string>
+    <string name="perm_heart">Heart rate</string>
+    <string name="perm_heart_sub">Much better sleep-stage accuracy</string>
+    <string name="perm_background">Background heart rate</string>
+    <string name="perm_background_sub">Start monitoring automatically before your window</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_sub">Show the alarm screen</string>
+    <string name="perm_fullscreen">Full-screen alarm</string>
+    <string name="perm_fullscreen_sub">Wake the screen when ringing</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_continue">Continue</string>
+
+    <!-- Science -->
+    <string name="science_title">How it works</string>
+    <string name="science_1">Waking from deep (slow-wave) sleep causes the strongest grogginess, called sleep inertia. Waking from light sleep or as REM ends feels far easier.</string>
+    <string name="science_2">Before your window, Dawnlight measures wrist motion and heart rate every 30 seconds and scores each moment as awake, light, deep or REM.</string>
+    <string name="science_3">A sleep-stage model trained on polysomnography data, smoothed by a hidden Markov model of how sleep stages follow each other, decides when you are in the best state.</string>
+    <string name="science_4">Inside your window it rings at the first good moment. If none comes, it rings at the end of the window – an alarm is never skipped.</string>
+    <string name="science_5">Dawnlight is not a medical device.</string>
+
+    <!-- Notifications -->
+    <string name="channel_alarm">Alarms</string>
+    <string name="channel_tracking">Sleep tracking</string>
+    <string name="notif_tracking_title">Monitoring your sleep</string>
+    <string name="notif_tracking_window">Smart window %1$s – %2$s</string>
+    <string name="notif_tracking_night">Tracking the night</string>
+    <string name="notif_stop">Stop</string>
+    <string name="notif_alarm_title">Alarm</string>
+</resources>

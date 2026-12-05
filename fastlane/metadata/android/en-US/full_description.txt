@@ -1,0 +1,22 @@
+Dawnlight is a smart alarm built for Wear OS. Instead of ringing at one fixed second, it watches your sleep on your wrist and wakes you at the lightest moment inside a window you choose — so you start the day clear-headed instead of groggy.
+
+HOW IT WORKS
+• Set a time and a wake window, e.g. 7:00 with a 20-minute window.
+• Before the window opens, Dawnlight reads wrist motion and heart rate on your watch every 30 seconds.
+• An on-device sleep-stage model, trained on lab polysomnography data and smoothed by a hidden Markov model, estimates whether you are awake, in light, deep or REM sleep.
+• Inside your window it rings at the first good moment — light sleep, the end of REM, or a natural stir. If no good moment comes, it rings at the end of the window. An alarm is never skipped.
+
+FEATURES
+• Smart wake windows of 10–45 minutes, either "only earlier" or "either side (±)"
+• Exact alarms when you need to be up at a precise time
+• Gentle wake-up: vibration and sound ramp up gradually
+• Last-night hypnogram showing your stages and the moment you were woken
+• Repeat on any days, snooze, vibration and sound controls
+• Next-alarm tile for your watch carousel
+• Learns your personal night-time heart-rate baseline
+• Works standalone on the watch, no phone app needed
+
+PRIVATE BY DESIGN
+All sensor data is processed on your watch and never leaves it. No account, no ads, no analytics.
+
+Dawnlight is not a medical device and does not diagnose or treat any condition.

@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0-prior",
+  "source": "Physiology-informed prior (hand-set). Replace by running ml/train.py on the Walch et al. 2019 PhysioNet dataset.",
+  "features": ["act", "act_win", "still", "hr_z", "hr_var", "hr_trend", "hr_present", "night_left"],
+  "classes": ["WAKE", "LIGHT", "DEEP", "REM"],
+  "mean":  [2.0, 2.0, 0.5, 0.0, 0.6, 0.0, 0.0, 0.5],
+  "scale": [1.0, 0.8, 0.35, 1.0, 0.5, 0.8, 1.0, 0.3],
+  "weights": [
+    [ 1.4,  1.0, -1.2,  0.8,  0.3,  0.5, 0.0,  0.0],
+    [ 0.0,  0.0,  0.0,  0.0,  0.0,  0.0, 0.0,  0.0],
+    [-0.6, -0.7,  0.6, -0.9, -0.8, -0.3, 0.0,  0.9],
+    [-0.4, -0.4,  0.4,  0.6,  0.7,  0.2, 0.0, -0.9]
+  ],
+  "bias": [-1.2, 0.0, -1.0, -0.7],
+  "priors": [0.12, 0.55, 0.13, 0.20],
+  "transitions": [
+    [0.900, 0.090, 0.005, 0.005],
+    [0.020, 0.955, 0.015, 0.010],
+    [0.010, 0.030, 0.960, 0.000],
+    [0.020, 0.030, 0.000, 0.950]
+  ]
+}
