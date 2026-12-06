@@ -19,7 +19,7 @@ A science-based smart alarm that runs entirely on your watch.
     <img src="docs/assets/launch-preview.gif" width="640" alt="Dawnlight launch video — click to play with sound" />
   </a>
   <br/>
-  <sub>▶ <a href="docs/Dawnlight_launch.mp4"><b>Watch the 44-second launch video with sound</b></a></sub>
+  <sub>▶ <a href="docs/Dawnlight_launch.mp4"><b>Watch the 44-second launch video with sound</b></a></sub> &nbsp;·&nbsp; <sub>📄 <a href="docs/Dawnlight_deck.pdf"><b>Read the 10-slide deck</b></a></sub>
 </p>
 
 <p align="center">
