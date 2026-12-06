@@ -7,7 +7,7 @@
 **Wake in light sleep, not deep sleep.**
 A science-based smart alarm that runs entirely on your watch.
 
-[![Android CI](https://github.com/OWNER/dawnlight/actions/workflows/android.yml/badge.svg)](https://github.com/OWNER/dawnlight/actions/workflows/android.yml)
+[![Android CI](https://github.com/Gouthamchoudary/dawnlight/actions/workflows/android.yml/badge.svg)](https://github.com/Gouthamchoudary/dawnlight/actions/workflows/android.yml)
 ![Wear OS 3+](https://img.shields.io/badge/Wear%20OS-3%2B-4C5BD4)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-B9A8FF)
 ![License: MIT](https://img.shields.io/badge/license-MIT-FFB37A)
@@ -68,7 +68,7 @@ System design: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 Requirements: Android Studio (Ladybug or newer, provides JDK 21) or JDK 17+, Android SDK 36.
 
 ```powershell
-git clone https://github.com/OWNER/dawnlight.git
+git clone https://github.com/Gouthamchoudary/dawnlight.git
 cd dawnlight
 .\gradlew.bat testDebugUnitTest assembleDebug
 ```
