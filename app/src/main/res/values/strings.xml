@@ -12,6 +12,8 @@
     <string name="sleep_now">Going to sleep</string>
     <string name="sleep_now_sub">Track the whole night</string>
     <string name="tracking_active">Tracking sleep</string>
+    <string name="missed_alarm_title">Missed %1$s alarm</string>
+    <string name="missed_alarm_text">The watch restarted or the app was stopped. Tap to dismiss.</string>
     <string name="tracking_since">Since %1$s · tap to stop</string>
     <string name="last_night">Last night</string>
     <string name="settings">Settings</string>

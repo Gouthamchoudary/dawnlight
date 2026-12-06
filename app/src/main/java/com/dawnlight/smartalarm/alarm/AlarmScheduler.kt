@@ -49,6 +49,7 @@ object AlarmScheduler {
             cancel(context, alarm.id)
             return
         }
+        Reliability.noteArmed(context, alarm.id, occ.deadline)
         val reason = if (occ.isSmart) WakeReason.DEADLINE else WakeReason.EXACT
         val ring = ringIntent(context, alarm.id, occ.deadline, occ.target, reason)
         if (canScheduleExact(am)) {
@@ -76,6 +77,7 @@ object AlarmScheduler {
         val am = context.getSystemService(AlarmManager::class.java)
         am.cancel(ringIntent(context, alarmId, 0, 0, WakeReason.EXACT))
         am.cancel(trackingIntent(context, alarmId))
+        Reliability.clearArmed(context, alarmId)
     }
 
     fun scheduleSnooze(context: Context, alarmId: Int, minutes: Int) {

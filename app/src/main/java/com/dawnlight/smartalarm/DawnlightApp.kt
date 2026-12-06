@@ -4,6 +4,7 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.util.Log
+import com.dawnlight.smartalarm.alarm.Reliability
 import com.dawnlight.smartalarm.sleep.SleepStageModel
 
 class DawnlightApp : Application() {
@@ -33,6 +34,8 @@ class DawnlightApp : Application() {
         } catch (e: Exception) {
             Log.e("DawnlightApp", "Sleep model failed to load", e)
         }
+        // Whenever the process starts: recover an interrupted night, catch a missed alarm, re-arm everything.
+        Reliability.recoverOnStart(this, "process")
     }
 
     companion object {

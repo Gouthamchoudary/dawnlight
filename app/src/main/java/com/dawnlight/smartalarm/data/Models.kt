@@ -64,4 +64,6 @@ data class SleepSession(
     val wakeReason: WakeReason? = null,
     val wakeStage: SleepStage? = null,
     val modelVersion: String = "",
+    /** True when the night was cut short (watch restarted or app killed) and recovered from a checkpoint. */
+    val interrupted: Boolean = false,
 )

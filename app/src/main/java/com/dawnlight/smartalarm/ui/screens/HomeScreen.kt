@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +32,7 @@ import androidx.wear.compose.material3.SplitSwitchButton
 import androidx.wear.compose.material3.Text
 import com.dawnlight.smartalarm.R
 import com.dawnlight.smartalarm.alarm.AlarmMath
+import com.dawnlight.smartalarm.alarm.Reliability
 import com.dawnlight.smartalarm.data.Alarm
 import com.dawnlight.smartalarm.data.AppData
 import com.dawnlight.smartalarm.service.SleepTrackingService
@@ -55,6 +57,7 @@ fun HomeScreen(
         while (true) { delay(30_000); now = System.currentTimeMillis() }
     }
     val next = AlarmMath.nextOf(data.alarms, now)
+    val missed by Reliability.missed.collectAsState()
 
     ListScreen(edgeIcon = R.drawable.ic_add, edgeLabel = stringResource(R.string.add_alarm), onEdge = onAdd) {
         item {
@@ -81,6 +84,26 @@ fun HomeScreen(
                 } else {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge, color = Dawn.Sunrise)
                     Text(stringResource(R.string.home_none_scheduled), style = MaterialTheme.typography.labelSmall, color = Dawn.TextDim)
+                }
+            }
+        }
+        missed?.let { m ->
+            item {
+                Card(
+                    onClick = { Reliability.dismissMissed(context) },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                ) {
+                    Text(
+                        stringResource(R.string.missed_alarm_title, Format.clock(context, m.deadline)),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                    )
+                    Text(
+                        stringResource(R.string.missed_alarm_text),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                    )
                 }
             }
         }

@@ -27,6 +27,7 @@ import com.dawnlight.smartalarm.R
 import com.dawnlight.smartalarm.alarm.AlarmMath
 import com.dawnlight.smartalarm.alarm.AlarmScheduler
 import com.dawnlight.smartalarm.alarm.Occurrence
+import com.dawnlight.smartalarm.alarm.Reliability
 import com.dawnlight.smartalarm.data.AppStore
 import com.dawnlight.smartalarm.data.SessionStore
 import com.dawnlight.smartalarm.data.SleepSession
@@ -86,6 +87,7 @@ class SleepTrackingService : Service(), SensorEventListener {
     private var manual = false
     private var hrSensorActive = false
     private var finished = false
+    private var lastCheckpointSize = 0
     private var activeOccurrence: Occurrence? = null
 
     private class Bucket {
@@ -139,6 +141,9 @@ class SleepTrackingService : Service(), SensorEventListener {
     private fun begin(manualStart: Boolean) {
         manual = manualStart
         finished = false
+        lastCheckpointSize = 0
+        SessionStore.get(this).recoverInterrupted() // a night cut short by a restart or kill
+        Reliability.log(this, "tracking started (manual=$manualStart)")
         startedAt = System.currentTimeMillis()
         nextEpochStart = (startedAt / EPOCH_MILLIS + 1) * EPOCH_MILLIS
         val app = application as DawnlightApp
@@ -247,6 +252,32 @@ class SleepTrackingService : Service(), SensorEventListener {
                 return
             }
         }
+        checkpointIfDue(analyzer)
+    }
+
+    /** Persist the night every few minutes so a watch restart or process kill does not lose it. */
+    private fun checkpointIfDue(analyzer: SleepAnalyzer) {
+        val size = analyzer.records.size
+        if (size - lastCheckpointSize < CHECKPOINT_EPOCHS) return
+        try {
+            val records = analyzer.records.toList()
+            val occ = activeOccurrence
+            SessionStore.get(this).saveCheckpoint(
+                SleepSession(
+                    start = startedAt,
+                    end = records.last().t + EPOCH_MILLIS,
+                    epochs = records,
+                    alarmTarget = occ?.target,
+                    windowStart = occ?.windowStart,
+                    deadline = occ?.deadline,
+                    wakeStage = records.last().stage,
+                    modelVersion = modelVersion,
+                ),
+            )
+            lastCheckpointSize = size
+        } catch (e: Exception) {
+            Log.w(TAG, "checkpoint failed", e)
+        }
     }
 
     private fun summarize(start: Long, b: Bucket?): EpochSummary {
@@ -276,6 +307,7 @@ class SleepTrackingService : Service(), SensorEventListener {
         if (finished) return
         finished = true
         val analyzer = analyzer ?: return
+        Reliability.log(this, "tracking finished: ${reason ?: "stopped"}, ${analyzer.records.size} epochs")
         val records = analyzer.records.toList()
         if (records.size >= MIN_EPOCHS_TO_SAVE) {
             val occ = activeOccurrence
@@ -294,6 +326,7 @@ class SleepTrackingService : Service(), SensorEventListener {
                 ),
             )
         }
+        SessionStore.get(this).clearCheckpoint()
         // Learn a personal night-time heart-rate baseline (exponential moving average across nights).
         val hrEpochs = records.count { it.hr != null }
         val stats = analyzer.hrStats()
@@ -366,6 +399,7 @@ class SleepTrackingService : Service(), SensorEventListener {
         private const val GRACE_MILLIS = 12_000L             // wait for batched samples before scoring an epoch
         private const val MIN_ACCEL_SAMPLES = 100
         private const val MIN_EPOCHS_TO_SAVE = 20
+        private const val CHECKPOINT_EPOCHS = 10             // every 5 minutes
         private const val MAX_SESSION_MILLIS = 14 * 3_600_000L
 
         private val _status = MutableStateFlow(Status())

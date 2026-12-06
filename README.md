@@ -15,6 +15,14 @@ A science-based smart alarm that runs entirely on your watch.
 </div>
 
 <p align="center">
+  <a href="docs/Dawnlight_launch.mp4">
+    <img src="docs/assets/launch-preview.gif" width="640" alt="Dawnlight launch video — click to play with sound" />
+  </a>
+  <br/>
+  <sub>▶ <a href="docs/Dawnlight_launch.mp4"><b>Watch the 44-second launch video with sound</b></a></sub>
+</p>
+
+<p align="center">
   <img src="docs/assets/screen-home.png" width="180" alt="Home" />
   <img src="docs/assets/screen-edit.png" width="180" alt="Alarm editor" />
   <img src="docs/assets/screen-tracking.png" width="180" alt="Live tracking" />
